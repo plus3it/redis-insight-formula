@@ -17,7 +17,7 @@ jobs:
         salt_state:
           - redis-insight
         salt_pillar_root:
-          - ./tests/pillar/test-linux-main
+          - ./tests/pillar/redis-insight
     with:
       salt-os-version: ${{ matrix.os_version }}
       salt-state: ${{ matrix.salt_state }}
@@ -34,7 +34,7 @@ jobs:
         salt_state:
           - redis-insight
         salt_pillar_root:
-          - ./tests/pillar/test-redis-insight
+          - ./tests/pillar/redis-insight
     with:
       salt-os-version: ${{ matrix.os_version }}
       salt-state: ${{ matrix.salt_state }}
