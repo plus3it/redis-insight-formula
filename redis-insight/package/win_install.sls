@@ -74,7 +74,7 @@ Install REDIS Insight from Installer-EXE:
         powershell.exe -ExecutionPolicy Bypass -NoProfile -Command
         "$ErrorActionPreference = 'Stop';
         $v = '{{ target_version }}';
-        $b = 'C:\Program Files\Redis Insight\Redis Insight.exe';
+        $b = '{{ redis_insight.config.app_dir }}\Redis Insight.exe';
         if (!$v -or !(Test-Path $b)) { exit 1 };
         $i = [version](Get-Item $b).VersionInfo.ProductVersion;
         if ($i -eq [version]$v) { exit 0 } else { exit 1 }"
