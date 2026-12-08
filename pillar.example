@@ -17,10 +17,15 @@ redis-insight:
                           # users' application-config files are stored (Windows-
                           # only)
 
-      desktop_file:       # (Optional) A string defining where desktop launcher-
-                          # icons will be sourced from
+      desktop_file:       # (Optional) A string defining where the formula
+                          # writes the desktop launcher (a .desktop file on
+                          # Linux, a .lnk shortcut on Windows)
                           #   Defaults already defined for the "Windows" and
                           #   "RedHat" platforms
+
+      encryption_enabled: # (Optional) A boolean defining whether the
+                          # application's encryption setting is enabled in the
+                          # generated config.json (defaults to true)
 
       eula_accepted:      # (Optional) A boolean defining whether the EULA-
                           # assent should be treated as already given
@@ -37,10 +42,10 @@ redis-insight:
 
       telemetry:          # (Optional) A boolean defining whether the
                           # application's telemetry permission should be treated
-                          # as alrady given
+                          # as already given
 
-      target_version:     # (Optional) A string defining the targeted
-                          # installation-version if relying on download-
+      target_version:     # (Optional) (Windows-only) A string defining the
+                          # targeted installation-version if relying on download-
                           # determination used by fallback routine's GitHub API
 
 

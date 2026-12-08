@@ -5,7 +5,6 @@
 {%- set tplroot = tpldir.split('/')[0] %}
 {%- from tplroot ~ "/map.jinja" import mapdata as redis_insight with context %}
 
-{%- set target_arch = grains.get('osarch', 'x86_64') %}
 {%- set redis_pkg = 'C:\\Windows\\TEMP\\Redis-Insight-win-installer.exe' %}
 {%- set target_version = redis_insight.config.get('target_version', '') %}
 
@@ -22,7 +21,6 @@
 
   {%- if 'dict' in api_response and 'tag_name' in api_response['dict'] %}
     {%- set latest_tag = api_response['dict']['tag_name'] %}
-    {%- set version_num = latest_tag | replace('v', '') %}
     {%- set download_uri =
       'https://github.com/redis/RedisInsight/releases/download/' ~ latest_tag ~
       '/Redis-Insight-win-installer.exe' %}
@@ -74,7 +72,7 @@ Install REDIS Insight from Installer-EXE:
         powershell.exe -ExecutionPolicy Bypass -NoProfile -Command
         "$ErrorActionPreference = 'Stop';
         $v = '{{ target_version }}';
-        $b = 'C:\Program Files\Redis Insight\Redis Insight.exe';
+        $b = '{{ redis_insight.config.app_dir }}\Redis Insight.exe';
         if (!$v -or !(Test-Path $b)) { exit 1 };
         $i = [version](Get-Item $b).VersionInfo.ProductVersion;
         if ($i -eq [version]$v) { exit 0 } else { exit 1 }"

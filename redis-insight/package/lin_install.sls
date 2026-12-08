@@ -26,7 +26,6 @@
 
   {%- if 'dict' in api_response and 'tag_name' in api_response['dict'] %}
     {%- set latest_tag = api_response['dict']['tag_name'] %}
-    {%- set version_num = latest_tag | replace('v', '') %}
     {%- set download_uri =
       'https://github.com/redis/RedisInsight/releases/download/' ~ latest_tag ~
       '/Redis-Insight-linux-' ~ target_arch ~ '.rpm' %}
