@@ -17,8 +17,9 @@ redis-insight:
                           # users' application-config files are stored (Windows-
                           # only)
 
-      desktop_file:       # (Optional) A string defining the path at which the
-                          # desktop launcher-icon will be created
+      desktop_file:       # (Optional) A string defining where the formula
+                          # writes the desktop launcher (a .desktop file on
+                          # Linux, a .lnk shortcut on Windows)
                           #   Defaults already defined for the "Windows" and
                           #   "RedHat" platforms
 
